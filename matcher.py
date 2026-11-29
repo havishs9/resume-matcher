@@ -20,10 +20,21 @@ def read_file(path):
     if not os.path.exists(path):
         print("Error: could not find " + path)
         return None
+    if os.path.isdir(path):
+        print("Error: " + path + " is a folder, not a text file")
+        return None
 
-    file = open(path, "r")
-    text = file.read()
-    file.close()
+    try:
+        file = open(path, "r", encoding="utf-8")
+        text = file.read()
+        file.close()
+    except UnicodeDecodeError:
+        # usually means a PDF or Word doc was passed in
+        print("Error: " + path + " is not a plain text file (.txt)")
+        return None
+    except OSError:
+        print("Error: could not read " + path)
+        return None
 
     if text.strip() == "":
         print("Error: " + path + " is empty")
