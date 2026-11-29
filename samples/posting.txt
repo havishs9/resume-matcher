@@ -10,3 +10,4 @@ What we're looking for:
 - Familiarity with Git and Linux
 - Understanding of data structures and algorithms
 - Strong communication and teamwork skills
+- Bonus: experience with JS, React.js, or k8s
