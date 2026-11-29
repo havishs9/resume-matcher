@@ -9,7 +9,7 @@ Students applying to internships tailor their resumes for every posting but have
 1. The program reads a resume and a job posting from two plain text files (the sample files by default, or any two paths you pass in).
 2. If either file is missing, empty, a folder, or not plain text, it prints an error and stops.
 3. Both texts are lowercased and punctuation is stripped (keeping characters like `+`, `#`, and `.` so skills like `c++`, `c#`, and `node.js` still match).
-4. Each text is checked against a built-in list of 45 common tech skills. Skills are matched as whole words, so `java` doesn't count inside `javascript`.
+4. Each text is checked against a built-in list of 45 common tech skills. Skills are matched as whole words, so `java` doesn't count inside `javascript`. Common alternate spellings count too, so `JS` matches `javascript` and `k8s` matches `kubernetes`.
 5. Skills in the posting are split into ones the resume has and ones it's missing.
 6. Match % = matched skills ÷ posting skills × 100, then a report is printed.
 
@@ -48,6 +48,7 @@ Input: [`samples/resume.txt`](samples/resume.txt) and [`samples/posting.txt`](sa
 - Build backend services in Java and Spring Boot
 - Write SQL queries against PostgreSQL databases
 - Deploy services with Docker on AWS
+- Bonus: experience with JS, React.js, or k8s
 ```
 
 Output of `python3 matcher.py`:
@@ -55,21 +56,24 @@ Output of `python3 matcher.py`:
 ==============================
         RESUME MATCHER
 ==============================
-Match: 64%
+Match: 65%
 
-Skills you have (9):
+Skills you have (11):
   + python
   + java
+  + javascript
   + c++
   + sql
   + git
   + linux
+  + react
   + postgresql
   + data structures
   + algorithms
 
-Skills you're missing (5):
+Skills you're missing (6):
   - docker
+  - kubernetes
   - aws
   - spring boot
   - communication
@@ -98,8 +102,10 @@ Usage: python3 matcher.py [resume.txt posting.txt]
 - [x] Clear error messages for missing, empty, or non-text files
 - [x] Pass file paths as command-line arguments
 
+### Features
+- [x] Synonym handling (e.g., "JS" matches "JavaScript", "k8s" matches "Kubernetes")
+
 ### Future (v2.0+)
-- [ ] Synonym handling (e.g., "JS" matches "JavaScript")
 - [ ] Custom keyword list loaded from a separate file
 - [ ] Compare one resume against several postings and rank them
 - [ ] Save results to a report file

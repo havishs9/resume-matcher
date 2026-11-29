@@ -15,6 +15,25 @@ SKILLS = [
     "debugging", "excel", "tableau", "communication", "teamwork"
 ]
 
+# other ways people write the same skill, so "JS" counts as javascript
+SYNONYMS = {
+    "javascript": ["js"],
+    "typescript": ["ts"],
+    "c++": ["cpp"],
+    "c#": ["c sharp", "csharp"],
+    "kubernetes": ["k8s"],
+    "aws": ["amazon web services"],
+    "react": ["react.js", "reactjs"],
+    "node.js": ["nodejs", "node js"],
+    "spring boot": ["springboot"],
+    "postgresql": ["postgres"],
+    "mongodb": ["mongo"],
+    "rest api": ["rest apis", "restful api", "restful apis"],
+    "machine learning": ["ml"],
+    "unit testing": ["unit tests"],
+    "object-oriented programming": ["oop", "object oriented programming"],
+}
+
 
 def read_file(path):
     if not os.path.exists(path):
@@ -65,8 +84,11 @@ def find_skills(text):
     text = clean_text(text)
     found = []
     for skill in SKILLS:
-        if " " + skill + " " in text:
-            found.append(skill)
+        names = [skill] + SYNONYMS.get(skill, [])
+        for name in names:
+            if " " + name + " " in text:
+                found.append(skill)
+                break
     return found
 
 
