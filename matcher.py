@@ -1,4 +1,5 @@
 import os
+import sys
 
 RESUME_FILE = "samples/resume.txt"
 POSTING_FILE = "samples/posting.txt"
@@ -95,8 +96,19 @@ def print_report(percent, matched, missing):
 
 
 def main():
-    resume = read_file(RESUME_FILE)
-    posting = read_file(POSTING_FILE)
+    # use the sample files unless both paths are given on the command line
+    if len(sys.argv) == 3:
+        resume_path = sys.argv[1]
+        posting_path = sys.argv[2]
+    elif len(sys.argv) == 1:
+        resume_path = RESUME_FILE
+        posting_path = POSTING_FILE
+    else:
+        print("Usage: python3 matcher.py [resume.txt posting.txt]")
+        return
+
+    resume = read_file(resume_path)
+    posting = read_file(posting_path)
     if resume is None or posting is None:
         return
 
