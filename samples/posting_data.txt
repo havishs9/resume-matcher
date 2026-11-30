@@ -1,0 +1,6 @@
+Data Analyst Intern
+
+Requirements:
+- Strong Python and SQL skills
+- Experience with pandas and NumPy for analysis
+- Build reports in Excel and Tableau

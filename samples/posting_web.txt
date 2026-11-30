@@ -1,0 +1,8 @@
+Frontend Developer Intern
+
+Requirements:
+- Build user interfaces with JavaScript and React
+- Write clean HTML and CSS
+- Work with Node.js on the server side
+- Use Git for version control
+- Good communication and teamwork skills

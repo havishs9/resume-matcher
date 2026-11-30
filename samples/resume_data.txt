@@ -1,0 +1,9 @@
+Alex Chen
+Data Science student at State University
+
+Skills: Python, SQL, pandas, NumPy, Excel, Git
+
+Projects:
+- Analyzed campus dining survey results with Python and pandas
+- Built SQL queries to clean and summarize sales records
+- Presented findings to a student club, focusing on clear communication
