@@ -34,6 +34,29 @@ SYNONYMS = {
     "object-oriented programming": ["oop", "object oriented programming"],
 }
 
+# used to group the missing skills in the report
+CATEGORIES = {
+    "Languages": [
+        "python", "java", "javascript", "typescript", "c++", "c#", "html",
+        "css", "sql", "bash", "kotlin", "swift", "matlab"
+    ],
+    "Frameworks & libraries": [
+        "react", "node.js", "spring boot", "flask", "django", "pandas",
+        "numpy", "junit"
+    ],
+    "Tools & platforms": [
+        "git", "github", "linux", "docker", "kubernetes", "aws", "azure",
+        "excel", "tableau"
+    ],
+    "Databases": ["postgresql", "mysql", "mongodb"],
+    "Concepts": [
+        "rest api", "json", "machine learning", "data structures",
+        "algorithms", "unit testing", "agile", "scrum",
+        "object-oriented programming", "debugging"
+    ],
+    "Soft skills": ["communication", "teamwork"],
+}
+
 
 def read_file(path):
     if not os.path.exists(path):
@@ -109,6 +132,22 @@ def match_percent(matched, posting_skills):
     return round(len(matched) / len(posting_skills) * 100)
 
 
+def group_by_category(skills):
+    groups = {}
+    for skill in skills:
+        # anything not listed in CATEGORIES still shows up under "Other"
+        group = "Other"
+        for category in CATEGORIES:
+            if skill in CATEGORIES[category]:
+                group = category
+                break
+
+        if group not in groups:
+            groups[group] = []
+        groups[group].append(skill)
+    return groups
+
+
 def print_report(percent, matched, missing):
     print("==============================")
     print("        RESUME MATCHER")
@@ -124,8 +163,11 @@ def print_report(percent, matched, missing):
     print("Skills you're missing (" + str(len(missing)) + "):")
     if len(missing) == 0:
         print("  none, nice!")
-    for skill in missing:
-        print("  - " + skill)
+    groups = group_by_category(missing)
+    for category in groups:
+        print("  " + category + ":")
+        for skill in groups[category]:
+            print("    - " + skill)
 
 
 def main():
