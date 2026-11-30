@@ -116,4 +116,5 @@ Usage: python3 matcher.py [resume.txt posting.txt]
 - [ ] Application tracker that saves company, role, deadline, status, and match score
 
 ## Demo
-Video walkthrough: _link coming soon_
+Video walkthrough:
+(https://youtu.be/BX8OBtFZBr8)
