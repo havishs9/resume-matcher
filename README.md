@@ -11,7 +11,7 @@ Students applying to internships tailor their resumes for every posting but have
 3. Both texts are lowercased and punctuation is stripped (keeping characters like `+`, `#`, and `.` so skills like `c++`, `c#`, and `node.js` still match).
 4. Each text is checked against a built-in list of 45 common tech skills. Skills are matched as whole words, so `java` doesn't count inside `javascript`. Common alternate spellings count too, so `JS` matches `javascript` and `k8s` matches `kubernetes`.
 5. Skills in the posting are split into ones the resume has and ones it's missing.
-6. Match % = matched skills ÷ posting skills × 100, then a report is printed.
+6. Match % = matched skills ÷ posting skills × 100, then a report is printed with the missing skills grouped by category (languages, frameworks & libraries, tools & platforms, databases, concepts, soft skills).
 
 ![System Diagram](docs/system_diagram.png)
 
@@ -72,12 +72,15 @@ Skills you have (11):
   + algorithms
 
 Skills you're missing (6):
-  - docker
-  - kubernetes
-  - aws
-  - spring boot
-  - communication
-  - teamwork
+  Tools & platforms:
+    - docker
+    - kubernetes
+    - aws
+  Frameworks & libraries:
+    - spring boot
+  Soft skills:
+    - communication
+    - teamwork
 ```
 
 ### Error handling examples
@@ -104,12 +107,12 @@ Usage: python3 matcher.py [resume.txt posting.txt]
 
 ### Features
 - [x] Synonym handling (e.g., "JS" matches "JavaScript", "k8s" matches "Kubernetes")
+- [x] Group missing skills by category (languages, frameworks, tools, databases, concepts, soft skills)
 
 ### Future (v2.0+)
 - [ ] Custom keyword list loaded from a separate file
 - [ ] Compare one resume against several postings and rank them
 - [ ] Save results to a report file
-- [ ] Group missing skills by category (languages, tools, frameworks)
 - [ ] Application tracker that saves company, role, deadline, status, and match score
 
 ## Demo
